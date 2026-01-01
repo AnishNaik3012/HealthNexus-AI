@@ -1,0 +1,159 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap');
+
+:root {
+    --nexus-bg: #030712;
+    --nexus-card: rgba(17, 24, 39, 0.7);
+    --nexus-border: rgba(99, 102, 241, 0.2);
+    --nexus-primary: #818cf8;
+    --nexus-accent: #34d399;
+    --nexus-text: #f3f4f6;
+    --nexus-muted: #9ca3af;
+    --nexus-glow: rgba(129, 140, 248, 0.3);
+}
+
+/* COMPLETE VIEW RESET */
+[data-testid="stAppViewContainer"] {
+    background-color: var(--nexus-bg) !important;
+    background-image:
+        radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.15) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(16, 185, 129, 0.1) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(99, 102, 241, 0.15) 0px, transparent 50%),
+        radial-gradient(at 0% 100%, rgba(16, 185, 129, 0.1) 0px, transparent 50%) !important;
+    background-attachment: fixed !important;
+}
+
+[data-testid="stSidebar"] {
+    background: rgba(3, 7, 18, 0.8) !important;
+    backdrop-filter: blur(20px) !important;
+    border-right: 1px solid var(--nexus-border) !important;
+    width: 280px !important;
+}
+
+[data-testid="stHeader"] {
+    background: transparent !important;
+    backdrop-filter: blur(5px) !important;
+}
+
+/* TYPOGRAPHY */
+* {
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+}
+
+h1,
+h2,
+h3 {
+    letter-spacing: -0.05em !important;
+}
+
+/* BENTO CARD SYSTEM */
+.bento-card {
+    background: var(--nexus-card);
+    border: 1px solid var(--nexus-border);
+    border-radius: 24px;
+    padding: 24px;
+    backdrop-filter: blur(12px);
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.bento-card:hover {
+    border-color: var(--nexus-primary);
+    box-shadow: 0 0 30px var(--nexus-glow);
+    transform: translateY(-5px);
+}
+
+.bento-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+    transition: 0.5s;
+}
+
+.bento-card:hover::before {
+    left: 100%;
+}
+
+/* HUD METRICS */
+.hud-label {
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--nexus-muted);
+    letter-spacing: 0.1em;
+    margin-bottom: 4px;
+}
+
+.hud-value {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--nexus-text);
+}
+
+/* PREMIUM BUTTONS */
+.stButton>button {
+    background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%) !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 12px !important;
+    padding: 12px 24px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.4) !important;
+    transition: 0.3s !important;
+}
+
+.stButton>button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 20px 25px -5px rgba(99, 102, 241, 0.5) !important;
+}
+
+/* INPUTS */
+[data-testid="stTextInput"] input {
+    background: rgba(17, 24, 39, 0.5) !important;
+    border: 1px solid var(--nexus-border) !important;
+    border-radius: 12px !important;
+    color: var(--nexus-text) !important;
+    padding: 12px 16px !important;
+}
+
+/* HIDE DEFAULT ELEMENTS FOR CUSTOM LOOK */
+[data-testid="stMetric"] {
+    display: none !important;
+}
+
+/* ANIMATIONS */
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+[data-testid="stVerticalBlock"]>div {
+    animation: slideUp 0.6s ease-out forwards;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--nexus-bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--nexus-border);
+    border-radius: 10px;
+}
